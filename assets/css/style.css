@@ -1,0 +1,547 @@
+/* =========== Google Fonts ============ */
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap");
+
+/* =============== Globals ============== */
+* {
+    font-family: "Ubuntu", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Penyesuaian Warna Biru sesuai contoh gambar */
+    --blue: #2a2185; 
+    --white: #fff;
+    --gray: #f5f5f5;
+    --black1: #222;
+    --black2: #999;
+    --green: #8de02c;
+    --red: #f00;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--gray);
+}
+
+.container {
+    position: relative;
+    width: 100%;
+}
+
+/* =============== Navigation (Sidebar) ================ */
+.navigation {
+
+    position: fixed;
+
+    width: 300px;
+
+    height: 100%;
+
+   background: linear-gradient(180deg, #2a2185 0%, #14141b 100%);
+
+    border-left: 10px solid;
+border-image: linear-gradient(180deg, #2a2185 0%, #14141b 100%) 1;
+
+    transition: 0.5s;
+
+    overflow: hidden;
+
+    z-index: 1000;
+
+}
+
+.navigation.active {
+
+    width: 80px;
+
+}
+
+
+
+.navigation ul {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+}
+
+
+
+.navigation ul li {
+
+    position: relative;
+
+    width: 100%;
+
+    list-style: none;
+
+    border-top-left-radius: 30px;
+
+    border-bottom-left-radius: 30px;
+
+}
+
+
+
+.navigation ul li:hover,
+
+.navigation ul li.hovered {
+
+    background-color: var(--white);
+
+}
+
+
+
+.navigation ul li:nth-child(1) {
+
+    margin-bottom: 40px;
+
+    pointer-events: none;
+
+}
+
+
+
+.navigation ul li a {
+
+    position: relative;
+
+    display: flex;
+
+    width: 100%;
+
+    text-decoration: none;
+
+    color: var(--white);
+
+}
+
+.navigation ul li:hover a,
+
+.navigation ul li.hovered a {
+
+    color: var(--blue);
+
+}
+
+
+
+.navigation ul li a .icon {
+
+    position: relative;
+
+    display: block;
+
+    min-width: 60px;
+
+    height: 60px;
+
+    line-height: 75px;
+
+    text-align: center;
+
+}
+
+.navigation ul li a .icon ion-icon {
+
+    font-size: 1.75rem;
+
+}
+
+
+/* Styling untuk gambar di dalam div class user */
+.user img {
+    /* Atur lebar logo menjadi kecil, misal 40px */
+    width: 150px; 
+    
+    /* Biarkan tinggi menyesuaikan agar logo tidak gepeng */
+    height: auto; 
+     /* margin-top: 30px; */
+
+    /* Tambahan agar gambar tidak tumpah keluar kontainer */
+    object-fit: contain; 
+}
+
+.navigation ul li a .title {
+    position: relative;
+    display: block;
+    padding: 0 10px;
+    height: 60px;
+    line-height: 60px;
+    text-align: start;
+    white-space: nowrap;
+}
+
+/* Curve Outside (Lengkungan Sidebar) */
+.navigation ul li:hover a::before,
+.navigation ul li.hovered a::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -50px;
+    width: 50px;
+    height: 50px;
+    background-color: transparent;
+    border-radius: 50%;
+    box-shadow: 35px 35px 0 10px var(--white);
+    pointer-events: none;
+}
+.navigation ul li:hover a::after,
+.navigation ul li.hovered a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -50px;
+    width: 50px;
+    height: 50px;
+    background-color: transparent;
+    border-radius: 50%;
+    box-shadow: 35px -35px 0 10px var(--white);
+    pointer-events: none;
+}
+
+/* ===================== Main Content ===================== */
+.main {
+    position: absolute;
+    width: calc(100% - 300px);
+    left: 300px;
+    min-height: 100vh;
+    background: var(--gray);
+    transition: 0.5s;
+}
+.main.active {
+    width: calc(100% - 80px);
+    left: 80px;
+}
+
+.topbar {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background: var(--white);
+}
+
+.toggle {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+/* ======================= FORM STYLING (16 Kolom) ====================== */
+.details {
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    /* Kita buat satu kolom lebar agar seimbang */
+    display: block; 
+}
+
+.recentOrders {
+    position: relative;
+    background: var(--white);
+    padding: 25px;
+    box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 Kolom di Desktop */
+    grid-gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--black1);
+}
+
+.input-group input, 
+.input-group select {
+    padding: 10px;
+    border: 1px solid var(--black2);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.button-container {
+    grid-column: span 2;
+    margin-top: 10px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ================== REKAP VERTIKAL (KEBAWAH) ============== */
+.vertical-report-card {
+    background: var(--white);
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.report-header {
+    background: var(--blue);
+    color: var(--white);
+    padding: 12px 20px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+}
+
+.table-vertical {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-vertical tr td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.label-col {
+    width: 40%;
+    background: #f9f9f9;
+    font-weight: 600;
+    color: var(--black1);
+    border-right: 1px solid #eee;
+}
+
+/* Status Labels */
+.status {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+}
+.status.delivered { background: var(--green); }
+.status.return { background: var(--red); }
+
+/* ====================== Responsive Design ========================== */
+@media (max-width: 991px) {
+    .navigation { left: -300px; }
+    .navigation.active { width: 300px; left: 0; }
+    .main { width: 100%; left: 0; }
+    .main.active { left: 300px; }
+}
+
+@media (max-width: 768px) {
+    .grid-form {
+        grid-template-columns: 1fr; /* 1 Kolom di HP */
+    }
+    .button-container {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .navigation.active { width: 100%; left: 0; }
+    .label-col { width: 50%; }
+}
+
+/* Menghilangkan ikon kalender asli browser Chrome/Edge/Safari */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    background: transparent;
+    bottom: 0;
+    color: transparent;
+    cursor: pointer;
+    height: auto;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto;
+}
+
+/* Memastikan container input memiliki posisi relatif agar ikon Ionicons pas */
+.search-recap label {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-recap label ion-icon {
+    position: absolute;
+    right: 15px; /* Geser ikon ke sebelah kanan agar rapi */
+    left: auto;  /* Matikan posisi kiri yang lama */
+    pointer-events: none; /* Agar klik tembus ke input date di bawahnya */
+}
+
+.search-recap label input[type="date"] {
+    padding-right: 40px; /* Beri ruang di kanan agar teks tidak menabrak ikon */
+}
+
+/* ================== REKAP VERTIKAL (REVISI GARIS TEGAS) ============== */
+.recap-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Jarak antar kartu laporan */
+    margin-top: 20px;
+}
+
+.vertical-report-card {
+    background: var(--white);
+    border: 2px solid #000; /* Garis luar hitam tegas sesuai coretan */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.report-header {
+    background: var(--blue);
+    color: var(--white);
+    padding: 15px 20px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #000; /* Pemisah antara header dan isi */
+}
+
+.btn-delete {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-delete:hover {
+    background: #b30000;
+}
+
+.table-vertical {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-vertical tr {
+    border-bottom: 1px solid #000; /* Garis horizontal antar baris */
+}
+
+.table-vertical tr:last-child {
+    border-bottom: none; /* Hilangkan garis di baris terakhir */
+}
+
+.table-vertical tr td {
+    padding: 12px 20px;
+    vertical-align: middle;
+}
+
+.label-col {
+    width: 35%; /* Lebar kolom kiri */
+    background: #f4f4f4;
+    font-weight: 700;
+    color: var(--black1);
+    border-right: 2px solid #000; /* Garis vertikal tengah yang tegas */
+    text-transform: capitalize;
+}
+
+.value-col {
+    width: 65%;
+    background: #fff;
+    color: #333;
+}
+
+/* Status Labels (Badge) */
+.status {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--white);
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+/* Warna hijau dan merah yang lebih kontras untuk Online/Offline */
+.status.online { background: #44ce42; } 
+.status.offline { background: #eb1c1c; }
+
+/* Responsive Adjustment */
+@media (max-width: 480px) {
+    .label-col { 
+        width: 50%; 
+        font-size: 13px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    /* Sidebar jadi melayang di atas konten */
+    .navigation {
+        width: 100%;
+        left: -100%; /* Sembunyikan ke kiri */
+        z-index: 1000;
+        position: fixed; /* Wajib agar melayang */
+    }
+
+    .navigation.active {
+        left: 0;
+        width: 100%;
+    }
+
+    /* Tombol toggle harus selalu di paling depan */
+    .toggle {
+        z-index: 10001;
+        position: fixed; 
+        right: 20px; /* Pindahkan ke kanan saat mode HP agar tidak tertutup sidebar */
+        top: 10px;
+        color: #000000;
+    }
+
+    /* Main content tidak boleh ikut tergeser di HP agar tidak hancur */
+    .main {
+        width: 100%;
+        left: 0;
+    }
+
+    .main.active {
+        left: 0; /* Tetap di tempat */
+    }
+}
+

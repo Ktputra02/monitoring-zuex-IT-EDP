@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Monitoring Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="navigation">
+            <ul>
+                <li>
+                    <a href="#">
+                        <span class="icon"><ion-icon name="desktop-outline"></ion-icon></span>
+                        <span class="title">IT MONITORING</span>
+                    </a>
+                </li>
+                <li class="hovered" onclick="showSection('formSection')">
+                    <a href="#">
+                        <span class="icon"><ion-icon name="create-outline"></ion-icon></span>
+                        <span class="title">Input Laporan</span>
+                    </a>
+                </li>
+                <li onclick="showSection('recapSection')">
+                    <a href="#">
+                        <span class="icon"><ion-icon name="folder-open-outline"></ion-icon></span>
+                        <span class="title">Data Rekap</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="icon"><ion-icon name="log-out-outline"></ion-icon></span>
+                        <span class="title">Sign Out</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main">
+            <div class="topbar">
+                <div class="toggle"><ion-icon name="menu-outline"></ion-icon></div>
+                
+                <div class="search-recap">
+                    <label>
+                        <input type="date" id="searchInput" onchange="filterLaporan()">
+                        <ion-icon name="calendar-outline"></ion-icon>
+                    </label>
+                </div>
+
+                <div class="user">
+                    <img src="assets/imgs/Logo Zuri.png" alt="User">
+                </div>
+            </div>
+
+            <div id="formSection" class="details">
+                <div class="recentOrders">
+                    <div class="cardHeader">
+                        <h2>Daily Activity IT/EDP</h2>
+                    </div>
+                    <form id="monitoringForm" class="grid-form">
+                        <div class="input-group"><label>Tanggal Input</label><input type="date" id="f1" required></div>
+                        <div class="input-group"><label>Jaringan Lokal & Roaming</label><select id="f2"><option value="Online">Online</option><option value="Offline">Offline</option></select></div>
+                        <div class="input-group"><label>Status AP & Switch</label><input type="text" id="f3" placeholder="Input status..."></div>
+                        <div class="input-group"><label>MRTG Internet</label><input type="text" id="f4" placeholder="Input status..."></div>
+                        <div class="input-group"><label>Device Login & Performance</label><input type="text" id="f5" placeholder="Input status..."></div>
+                        <div class="input-group"><label>PABX Telephone</label><select id="f6"><option value="Online">Online</option><option value="Offline">Offline</option></select></div>
+                        <div class="input-group"><label>CCTV Status</label><input type="text" id="f7" placeholder="Input status..."></div>
+                        <div class="input-group"><label>UPS Health</label><input type="text" id="f8" placeholder="Input status..."></div>
+                        <div class="input-group"><label>FO Log Power FO</label><input type="text" id="f9" placeholder="Input status..."></div>
+                        <div class="input-group"><label>License Powerpro</label><input type="text" id="f10" placeholder="Input status..."></div>
+                        <div class="input-group"><label>Proxmox Summary</label><input type="text" id="f11" placeholder="Input status..."></div>
+                        <div class="input-group"><label>Database Powerpro Backup</label><select id="f12"><option value="Online">Online</option><option value="Offline">Offline</option></select></div>
+                        <div class="input-group"><label>Status Syron</label><select id="f13"><option value="Online">Online</option><option value="Offline">Offline</option></select></div>
+                        <div class="input-group"><label>Printer & PC Cleaning</label><input type="text" id="f14" placeholder="Input status..."></div>
+                        <div class="input-group"><label>Reconcile Status</label><input type="text" id="f15" placeholder="Input status..."></div>
+                        <div class="input-group"><label>Update Tanggal Syron</label><input type="text" id="f16" placeholder="Input status..."></div>
+                        
+                        <div class="button-container">
+                            <button type="submit" class="btn-submit">Simpan Laporan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="recapSection" class="details" style="display: none;">
+                <div class="recentOrders">
+                    <div class="cardHeader">
+                        <h2>Data Rekap Monitoring</h2>
+                        <button class="btn-submit" style="width: auto; background: #27ae60; padding: 10px 20px;" onclick="downloadPDF()">
+                            <ion-icon name="download-outline"></ion-icon> Download PDF
+                        </button>
+                    </div>
+                    
+                    <div id="verticalRecapContainer" class="recap-wrapper">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/main.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
